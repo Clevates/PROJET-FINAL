@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Todo App</title>
+  <link rel="stylesheet" href="STYLE.css">
+</head>
+<body>
+    <canvas id="bokeh-canvas"></canvas>
+
+  <div class="container">
+    <h1>📝 Todo App</h1>
+
+    <div class="input-group">
+      <input type="text" id="taskInput" placeholder="Ajouter une tâche...">
+      <button id="addBtn">Ajouter</button>
+    </div>
+
+    <div class="filters">
+      <button data-filter="all">Toutes</button>
+      <button data-filter="active">Actives</button>
+      <button data-filter="completed">Terminées</button>
+    </div>
+
+    <ul id="taskList"></ul>
+  </div>
+
+  <script src="SCRIPT.js"></script>
+</body>
+</html>

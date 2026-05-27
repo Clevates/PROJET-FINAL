@@ -1,0 +1,165 @@
+body {
+  font-family: Arial;
+  margin: 0;
+  overflow: hidden;
+  background: #0f172a;
+  color: white;
+}
+
+/* BOKEH BACKGROUND */
+body::before {
+  content: "";
+  position: fixed;
+  width: 200%;
+  height: 200%;
+  top: -50%;
+  left: -50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 2px, transparent 3px),
+              radial-gradient(circle, rgba(255,0,150,0.15) 3px, transparent 4px),
+              radial-gradient(circle, rgba(0,200,255,0.15) 3px, transparent 4px);
+  background-size: 100px 100px, 150px 150px, 200px 200px;
+  animation: moveBokeh 20s linear infinite;
+  z-index: -1;
+}
+
+@keyframes moveBokeh {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(200px, 200px);
+  }
+}
+
+.container {
+  width: 400px;
+}
+
+.input-group {
+  display: flex;
+  gap: 10px;
+}
+
+input {
+  flex: 1;
+  padding: 10px;
+}
+
+button {
+  padding: 10px;
+  cursor: pointer;
+}
+
+li {
+  background: #1e293b;
+  margin: 10px 0;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  border-radius: 5px;
+}
+
+.completed {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.container {
+  width: 400px;
+  backdrop-filter: blur(15px);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 20px;
+  margin: 50px auto;
+  box-shadow: 0 0 30px rgba(0,0,0,0.5);
+}
+
+li {
+  background: rgba(255,255,255,0.08);
+  margin: 10px 0;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+li:hover {
+  transform: scale(1.03);
+  background: rgba(255,255,255,0.15);
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(45deg, #4facfe, #00f2fe);
+  color: white;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+/* CANVAS BACKGROUND */
+#bokeh-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+
+/* GLASS UI STYLE (Apple / Stripe) */
+.container {
+  width: 420px;
+  margin: 80px auto;
+  padding: 25px;
+  border-radius: 24px;
+
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(25px);
+  border: 1px solid rgba(255,255,255,0.1);
+
+  box-shadow: 
+    0 10px 40px rgba(0,0,0,0.6),
+    inset 0 0 20px rgba(255,255,255,0.05);
+}
+
+/* Effet glow dynamique */
+.container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  background: radial-gradient(circle at var(--x) var(--y),
+    rgba(255,255,255,0.15),
+    transparent 40%);
+  pointer-events: none;
+}
+
+input {
+  background: rgba(255,255,255,0.08);
+  border: none;
+  border-radius: 12px;
+  padding: 12px;
+  color: white;
+}
+
+input::placeholder {
+  color: rgba(255,255,255,0.5);
+}
+
+button {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  border: none;
+  border-radius: 12px;
+  color: white;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(99,102,241,0.6);
+}
